@@ -4,8 +4,17 @@
  */
 import axios from 'axios';
 
+let baseURL = import.meta.env.VITE_API_URL || '/api';
+// Ensure baseURL correctly points to the /api routes even if misconfigured in Vercel env vars
+if (baseURL.startsWith('http')) {
+  baseURL = baseURL.replace(/\/+$/, ''); // Remove trailing slashes
+  if (!baseURL.endsWith('/api')) {
+    baseURL += '/api';
+  }
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },
