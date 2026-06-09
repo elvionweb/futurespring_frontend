@@ -4,6 +4,8 @@
  */
 import React from 'react';
 import { School, MapPin, Phone, Mail } from 'lucide-react';
+import logos from '../assets/logos.jpg';
+
 
 const Footer = () => {
   return (
@@ -47,11 +49,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-indigo-500 shrink-0" />
-                <span>+1 (555) 123-4567</span>
+                <span>+234 (706) 882-6788</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-indigo-500 shrink-0" />
-                <span>info@futurespring.edu</span>
+                <span>elvionweb@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -59,6 +61,24 @@ const Footer = () => {
         <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} FutureSpring School. All rights reserved.</p>
         </div>
+
+        {/* Builder Credit */}
+        <p className="mt-6 text-xs sm:text-sm opacity-80 flex items-center justify-center gap-2">
+          <img
+              src={logos}
+              alt="Elvionweb Logo"
+              className="w-8 h-8 object-contain"
+          />
+          Built by{" "}
+          <a
+            href="https://www.elvionweb.com"
+        target="_blank"
+          rel="noopener noreferrer"
+        className="font-semibold underline underline-offset-4 hover:opacity-100 transition-opacity"
+          >
+          Elvionweb
+          </a>
+          </p>
       </div>
     </footer>
   );
